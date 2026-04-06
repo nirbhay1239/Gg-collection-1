@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GG Collection – Jaisalmer's Finest Gifts & Perfumes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8942A;
+    --gold-light: #E8BE5A;
+    --gold-pale: #F5E4A8;
+    --sand: #F2E0B0;
+    --ochre: #D4853A;
+    --maroon: #6B1A1A;
+    --maroon-deep: #3D0A0A;
+    --cream: #FAF3E0;
+    --dark: #1A0A00;
+    --text: #2C1500;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── ORNAMENT SVG ── */
+  .ornament {
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 0.5rem;
+    opacity: 0.7;
+    margin: 0.5rem 0;
+  }
+
+  /* ── HEADER / NAV ── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    background: linear-gradient(to bottom, rgba(26,10,0,0.98), transparent);
+    transition: background 0.3s;
+  }
+  header.scrolled { background: rgba(26,10,0,0.97); border-bottom: 1px solid rgba(200,148,42,0.3); }
+
+  .logo-wrap { display: flex; flex-direction: column; line-height: 1; }
+  .logo-gg {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 20px rgba(200,148,42,0.5);
+  }
+  .logo-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--ochre);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  nav { display: flex; gap: 2.2rem; align-items: center; }
+  nav a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sand);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold-light);
+    transition: width 0.3s;
+  }
+  nav a:hover { color: var(--gold-light); }
+  nav a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--dark) !important;
+    padding: 0.5rem 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--maroon-deep);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(200,148,42,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 25%, rgba(212,133,58,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(107,26,26,0.5) 0%, transparent 60%),
+      linear-gradient(135deg, #1A0A00 0%, #3D0A0A 50%, #1A0A00 100%);
+  }
+
+  /* Jali pattern overlay */
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C8942A' stroke-width='0.4' opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 10 L30 50 M10 30 L50 30 M16 16 L44 44 M44 16 L16 44'/%3E%3Cpath d='M30 10 L44 16 L50 30 L44 44 L30 50 L16 44 L10 30 L16 16 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 60px 60px;
+    opacity: 0.6;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--gold-pale);
+    text-shadow: 0 0 60px rgba(200,148,42,0.4), 0 2px 4px rgba(0,0,0,0.8);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--gold-light);
+    font-size: 0.55em;
+    letter-spacing: 0.25em;
+    margin-top: 0.4em;
+  }
+
+  .hero-divider {
+    margin: 1.8rem auto;
+    width: 220px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    position: relative;
+  }
+  .hero-divider::before {
+    content: '✦';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--gold);
+    font-size: 1rem;
+    background: var(--maroon-deep);
+    padding: 0 0.5rem;
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--sand);
+    max-width: 540px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .badge {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(200,148,42,0.1);
+    border: 1px solid rgba(200,148,42,0.35);
+    padding: 0.5rem 1.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  .hero-btns { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 0.9rem 2.4rem;
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    box-shadow: 0 4px 25px rgba(200,148,42,0.4);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 35px rgba(200,148,42,0.5); }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+  }
+  .btn-outline:hover { background: rgba(200,148,42,0.1); transform: translateY(-2px); }
+
+  /* scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: var(--gold); opacity: 0.6; font-size: 0.65rem; letter-spacing: 0.3em;
+    text-transform: uppercase; animation: bounce 2s infinite;
+  }
+  .scroll-hint span { font-size: 1.4rem; display: block; }
+
+  /* ── RATING STRIP ── */
+  #rating-strip {
+    background: var(--gold);
+    padding: 0.9rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .strip-item { display: flex; align-items: center; gap: 0.6rem; color: var(--dark); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.05em; }
+  .strip-stars { color: var(--maroon); font-size: 1.1rem; letter-spacing: -1px; }
+  .strip-num { font-family: 'Cinzel Decorative', cursive; font-size: 1.3rem; }
+
+  /* ── SECTION COMMON ── */
+  section { position: relative; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem; }
+
+  .sec-label {
+    font-size: 0.7rem; letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .sec-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+    color: var(--gold-pale);
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+  .sec-line {
+    width: 80px; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-bottom: 2rem;
+  }
+  .sec-body { font-size: 1.1rem; line-height: 1.8; color: var(--sand); font-weight: 300; max-width: 600px; }
+
+  /* ── ABOUT ── */
+  #about { background: #0F0500; }
+  #about .section-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .about-frame {
+    width: 320px; height: 420px;
+    border: 2px solid rgba(200,148,42,0.4);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .about-frame::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(200,148,42,0.2);
+  }
+  .about-inner-art {
+    font-size: 7rem;
+    filter: drop-shadow(0 0 20px rgba(200,148,42,0.5));
+    animation: float 4s ease-in-out infinite;
+  }
+  .corner-ornament {
+    position: absolute; width: 30px; height: 30px;
+    border-color: var(--gold); border-style: solid; opacity: 0.7;
+  }
+  .corner-ornament.tl { top: -4px; left: -4px; border-width: 3px 0 0 3px; }
+  .corner-ornament.tr { top: -4px; right: -4px; border-width: 3px 3px 0 0; }
+  .corner-ornament.bl { bottom: -4px; left: -4px; border-width: 0 0 3px 3px; }
+  .corner-ornament.br { bottom: -4px; right: -4px; border-width: 0 3px 3px 0; }
+
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.2rem; margin-top: 2.5rem;
+  }
+  .stat-card {
+    border: 1px solid rgba(200,148,42,0.25);
+    padding: 1.2rem 1.5rem;
+    background: rgba(200,148,42,0.04);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .stat-card:hover { border-color: var(--gold); background: rgba(200,148,42,0.08); }
+  .stat-num {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-lbl { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ochre); }
+
+  /* ── CATEGORIES ── */
+  #categories { background: linear-gradient(to bottom, #0F0500, #1A0A00); }
+  #categories .section-inner { text-align: center; }
+  #categories .sec-line { margin: 0 auto 3.5rem; }
+
+  .cats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .cat-card {
+    position: relative;
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(200,148,42,0.2);
+    background: rgba(200,148,42,0.03);
+    overflow: hidden;
+    cursor: default;
+    transition: border-color 0.35s, transform 0.35s, background 0.35s;
+  }
+  .cat-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 0;
+    background: linear-gradient(to top, rgba(200,148,42,0.12), transparent);
+    transition: height 0.4s;
+  }
+  .cat-card:hover { border-color: var(--gold); transform: translateY(-4px); background: rgba(200,148,42,0.06); }
+  .cat-card:hover::before { height: 60%; }
+
+  .cat-icon { font-size: 3rem; margin-bottom: 1.2rem; display: block; }
+  .cat-name {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 1rem;
+    color: var(--gold-light);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+  .cat-desc { font-size: 0.9rem; color: var(--sand); line-height: 1.6; font-weight: 300; font-style: italic; }
+
+  /* ── REVIEWS ── */
+  #reviews { background: #0F0500; }
+  #reviews .section-inner { text-align: center; }
+  #reviews .sec-line { margin: 0 auto 3.5rem; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .review-card {
+    background: rgba(200,148,42,0.04);
+    border: 1px solid rgba(200,148,42,0.2);
+    padding: 2rem 1.8rem;
+    text-align: left;
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-color: rgba(200,148,42,0.5); }
+  .review-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .review-text { font-style: italic; font-size: 1rem; color: var(--sand); line-height: 1.7; margin-bottom: 1.2rem; font-weight: 300; }
+  .review-author { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+
+  /* ── MAP SECTION ── */
+  #visit { background: var(--dark); }
+  #visit .section-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .visit-info .sec-body { margin-bottom: 2rem; }
+
+  .info-rows { display: flex; flex-direction: column; gap: 1.2rem; }
+  .info-row {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(200,148,42,0.15);
+  }
+  .info-icon { font-size: 1.4rem; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+  .info-label { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.2rem; }
+  .info-val { font-size: 1rem; color: var(--sand); line-height: 1.5; }
+
+  .map-container {
+    border: 2px solid rgba(200,148,42,0.3);
+    overflow: hidden;
+    position: relative;
+  }
+  .map-container::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1;
+    box-shadow: inset 0 0 30px rgba(200,148,42,0.08);
+    pointer-events: none;
+  }
+  .map-container iframe {
+    width: 100%;
+    height: 420px;
+    border: none;
+    display: block;
+    filter: sepia(40%) saturate(80%) hue-rotate(340deg) brightness(0.9);
+  }
+  .map-link-btn {
+    display: block;
+    background: var(--gold);
+    color: var(--dark);
+    text-align: center;
+    padding: 0.9rem;
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+  .map-link-btn:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--maroon-deep);
+    border-top: 1px solid rgba(200,148,42,0.3);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+  .footer-tagline { font-style: italic; color: var(--ochre); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .footer-divider { width: 200px; height: 1px; background: linear-gradient(to right, transparent, rgba(200,148,42,0.5), transparent); margin: 0 auto 1.5rem; }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .footer-links a { color: var(--sand); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; transition: opacity 0.2s, color 0.2s; }
+  .footer-links a:hover { opacity: 1; color: var(--gold-light); }
+  .footer-copy { font-size: 0.75rem; color: var(--ochre); opacity: 0.5; letter-spacing: 0.1em; }
+
+  /* ── PHONE BUTTON ── */
+  .floating-call {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    background: var(--gold);
+    color: var(--dark);
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(200,148,42,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse 2.5s infinite;
+  }
+  .floating-call:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(200,148,42,0.7); }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(200,148,42,0.5); }
+    50%      { box-shadow: 0 4px 30px rgba(200,148,42,0.85), 0 0 0 10px rgba(200,148,42,0.1); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    header { padding: 1rem 1.5rem; }
+    nav { display: none; }
+    #about .section-inner { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .cats-grid { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    #visit .section-inner { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .cats-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="logo-wrap">
+    <div class="logo-gg">GG Collection</div>
+    <div class="logo-sub">Jaisalmer · Est. 25+ Years</div>
+  </div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#categories">Collections</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit" class="nav-cta btn">Visit Us</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Gopa Chowk, Jaisalmer, Rajasthan ✦</p>
+    <h1 class="hero-title">
+      GG Collection
+      <span>The Golden City's Finest Emporium</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">Gifts, Attar, Perfumes, Toys & Handicrafts — curated from the heart of the Desert Kingdom for over 25 years.</p>
+    <div class="hero-badges">
+      <div class="badge">⭐ 5.0 Google Rating</div>
+      <div class="badge">🏅 25+ Years of Trust</div>
+      <div class="badge">🕌 Near Jaisalmer Fort</div>
+    </div>
+    <div class="hero-btns">
+      <a href="#categories" class="btn btn-primary">Explore Collections</a>
+      <a href="#visit" class="btn btn-outline">Find Us</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>↓</span>
+    Discover
+  </div>
+</section>
+
+<!-- RATING STRIP -->
+<div id="rating-strip">
+  <div class="strip-item">
+    <span class="strip-stars">★★★★★</span>
+    <div>
+      <span class="strip-num">5.0</span>
+      <span style="font-size:0.75rem; margin-left:4px">/ 5 on Google</span>
+    </div>
+  </div>
+  <div class="strip-item">🏺 65+ Happy Reviews</div>
+  <div class="strip-item">📞 +91 94141 50628</div>
+  <div class="strip-item">🕐 Open 10 AM – 9:15 PM · All Week</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-visual">
+      <div class="about-frame">
+        <div class="corner-ornament tl"></div>
+        <div class="corner-ornament tr"></div>
+        <div class="corner-ornament bl"></div>
+        <div class="corner-ornament br"></div>
+        <div class="about-inner-art">🏺</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="sec-label">Our Story</p>
+      <h2 class="sec-title">A Legacy Born in the<br>Heart of Jaisalmer</h2>
+      <div class="sec-line"></div>
+      <p class="sec-body">
+        For over 25 years, GG Collection has been Jaisalmer's most beloved destination for authentic Rajasthani treasures. Located steps from the majestic Jaisalmer Fort at Gopa Chowk, our shop is led by <em>Sanjeev</em> — a warm, knowledgeable host dedicated to finding the perfect gift for every visitor.
+        <br><br>
+        From rare Oud Amiri attars and roll-on perfumes in exquisite bottles, to hand-crafted toys and heritage handicrafts — every item is chosen with pride and purpose.
+      </p>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">25+</div>
+          <div class="stat-lbl">Years in Business</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5.0</div>
+          <div class="stat-lbl">Google Rating</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">65+</div>
+          <div class="stat-lbl">Verified Reviews</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">∞</div>
+          <div class="stat-lbl">Unique Products</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-inner">
+    <p class="sec-label">What We Offer</p>
+    <h2 class="sec-title">Our Collections</h2>
+    <div class="sec-line"></div>
+    <div class="cats-grid">
+      <div class="cat-card">
+        <span class="cat-icon">🎁</span>
+        <div class="cat-name">Gifts</div>
+        <p class="cat-desc">Thoughtfully curated gifts from Rajasthan — perfect for every occasion and every loved one.</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">🪔</span>
+        <div class="cat-name">Handicrafts</div>
+        <p class="cat-desc">Authentic Rajasthani artistry — hand-painted pottery, lacquerware, carved stonework and more.</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">🌹</span>
+        <div class="cat-name">Attar & Perfume</div>
+        <p class="cat-desc">Rare floral and woody attars including the acclaimed Oud Amiri & Rukhus — smooth, long-lasting, unforgettable.</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">🪆</span>
+        <div class="cat-name">Toys</div>
+        <p class="cat-desc">Colourful traditional toys and folk puppets that delight children and collectors alike. Best toy shop in Jaisalmer for 25 years.</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">🧲</span>
+        <div class="cat-name">Souvenirs</div>
+        <p class="cat-desc">Magnets, keychains, miniatures, and mementos that carry the spirit of the Golden City home with you.</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">💎</span>
+        <div class="cat-name">Jewellery & More</div>
+        <p class="cat-desc">Silver-toned folk jewellery, trinkets, and accessories inspired by centuries of Rajput heritage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-inner">
+    <p class="sec-label">What Our Guests Say</p>
+    <h2 class="sec-title">Google Reviews — ★ 5.0</h2>
+    <div class="sec-line"></div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Sanjeev was very helpful in showing all the options and ensuring I was happy with my choice. I bought some roll-on men's perfume — they come in beautiful bottles and smell absolutely great!"</p>
+        <div class="review-author">— Verified Google Reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best shop in town. They have so many types of perfume — try the Oud Amiri and Rukhus, they're very smooth. They sell wonderful toys too. Highly recommend!"</p>
+        <div class="review-author">— Verified Google Reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best toy shop in Jaisalmer for 25 years. I visit many times — good quality and best behaviour. The owner is very kind and the Indian perfumes are amazing."</p>
+        <div class="review-author">— Verified Google Reviewer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="section-inner">
+    <div class="visit-info">
+      <p class="sec-label">Find Us</p>
+      <h2 class="sec-title">Visit GG Collection</h2>
+      <div class="sec-line"></div>
+      <p class="sec-body">We are conveniently located at the iconic Gopa Chowk, steps away from the majestic Jaisalmer Fort. Come explore and let us help you find the perfect souvenir or fragrance.</p>
+      <div class="info-rows" style="margin-top:2.2rem">
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <span class="info-label">Address</span>
+            <span class="info-val">Gopa Chowk, Near Fort Rd, Dhibba Para, Amar Sagar Pol, Jaisalmer, Rajasthan 345001</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div>
+            <span class="info-label">Phone</span>
+            <a href="tel:+919414150628" class="info-val" style="color:var(--gold-light);text-decoration:none">+91 94141 50628</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕐</div>
+          <div>
+            <span class="info-label">Opening Hours</span>
+            <span class="info-val">Every Day: 10:00 AM – 9:15 PM</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">⭐</div>
+          <div>
+            <span class="info-label">Google Rating</span>
+            <span class="info-val">5.0 / 5 — 65+ Reviews</span>
+          </div>
+        </div>
+      </div>
+      <a href="https://maps.google.com/?q=GG+Collection+Jaisalmer&cid=place-ChIJJXc-JS-8RzkRAAAA0L2pcAE" target="_blank" class="btn btn-primary" style="display:inline-block;margin-top:2rem;font-size:0.7rem;">Open in Google Maps ↗</a>
+    </div>
+
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3568.6764!2d70.9147586!3d26.913302899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3947bc2f254b7725%3A0x170a9abdd0000000!2sGG%20COLLECTION%20-%20BEST%20GIFTS%2C%20TOYS%2C%20ATTAR%2C%20PERFUME%20AND%20HANDICRAFTS%20SHOP%20IN%20JAISALMER!5e0!3m2!1sen!2sin!4v1680000000000"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <a href="https://www.google.com/maps/place/GG+COLLECTION/@26.9133,70.9148,17z" target="_blank" class="map-link-btn">
+        ✦ Get Directions on Google Maps ✦
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GG Collection</div>
+  <div class="footer-tagline">Jaisalmer's Finest Gifts, Attar, Toys & Handicrafts</div>
+  <div class="footer-divider"></div>
+  <div class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#categories">Collections</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 GG Collection, Jaisalmer. All rights reserved. &nbsp;|&nbsp; Gopa Chowk, Near Fort Road, Rajasthan 345001</div>
+</footer>
+
+<!-- FLOATING CALL BUTTON -->
+<a href="tel:+919414150628" class="floating-call" title="Call Us">📞</a>
+
+<script>
+  // Sticky header
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Animate elements on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeUp 0.7s ease both';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.cat-card, .review-card, .stat-card, .info-row').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
